@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Login</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Login')
+
+@section('content')
     <h1>Login Inventaris Sembako</h1>
 
     <form method="POST" action="{{ route('login') }}">
@@ -32,5 +30,4 @@
 
         <button type="submit">Masuk</button>
     </form>
-</body>
-</html>
+@endsection

@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>{{ $judul }}</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', $judul)
+
+@section('content')
     <p><a href="{{ route($prefix . '.index') }}">&laquo; Kembali</a></p>
     <h1>{{ $judul }}</h1>
 
@@ -12,7 +13,7 @@
     @endif
     <p>Catatan: {{ $trx->catatan ?? '-' }}</p>
 
-    <table border="1" cellpadding="4">
+    <table>
         <tr><th>Kode</th><th>Nama</th><th>Jumlah</th><th>Satuan</th></tr>
         @foreach ($trx->details as $d)
             <tr>
@@ -23,5 +24,4 @@
             </tr>
         @endforeach
     </table>
-</body>
-</html>
+@endsection

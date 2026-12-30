@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Kategori</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Kategori')
+
+@section('content')
     <h1>{{ $category->exists ? 'Edit' : 'Tambah' }} Kategori</h1>
 
     @foreach ($errors->all() as $error)
@@ -17,5 +18,4 @@
         <button type="submit">Simpan</button>
         <a href="{{ route('kategori.index') }}">Batal</a>
     </form>
-</body>
-</html>
+@endsection

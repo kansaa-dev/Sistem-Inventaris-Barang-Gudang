@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>{{ $judul }}</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', $judul)
+
+@section('content')
     <p><a href="{{ route($prefix . '.index') }}">&laquo; Kembali</a></p>
     <h1>{{ $judul }}</h1>
 
@@ -39,7 +40,7 @@
         </p>
 
         <h3>Daftar Barang</h3>
-        <table border="1" cellpadding="4" id="tabel-barang">
+        <table id="tabel-barang">
             <tr><th>Barang</th><th>Jumlah</th><th>Aksi</th></tr>
         </table>
         <p><button type="button" onclick="tambahBaris()">+ Tambah baris</button></p>
@@ -69,5 +70,4 @@
 
         tambahBaris();
     </script>
-</body>
-</html>
+@endsection

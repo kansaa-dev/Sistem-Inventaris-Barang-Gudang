@@ -1,17 +1,17 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>{{ $judul }}</title></head>
-<body>
-    <p><a href="{{ route('dashboard') }}">Dashboard</a></p>
+@extends('layouts.app')
+
+@section('title', $judul)
+
+@section('content')
     <h1>{{ $judul }}</h1>
 
     @if (session('success'))
         <p><strong>{{ session('success') }}</strong></p>
     @endif
 
-    <p><a href="{{ route($prefix . '.create') }}">+ Tambah</a></p>
+    <p><a class="btn" href="{{ route($prefix . '.create') }}">+ Tambah</a></p>
 
-    <table border="1" cellpadding="4">
+    <table>
         <tr>
             <th>Tanggal</th>
             <th>Petugas</th>
@@ -43,5 +43,4 @@
             <a href="{{ $transaksi->nextPageUrl() }}">Berikutnya &raquo;</a>
         @endif
     </p>
-</body>
-</html>
+@endsection

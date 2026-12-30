@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Data Barang</title></head>
-<body>
-    <p><a href="{{ route('dashboard') }}">Dashboard</a></p>
+@extends('layouts.app')
+
+@section('title', 'Data Barang')
+
+@section('content')
     <h1>Data Barang</h1>
 
     @if (session('success'))
@@ -13,7 +13,7 @@
     @endforeach
 
     @if (auth()->user()->isAdmin())
-        <p><a href="{{ route('barang.create') }}">+ Tambah barang</a></p>
+        <p><a class="btn" href="{{ route('barang.create') }}">+ Tambah barang</a></p>
     @endif
 
     <form method="GET" action="{{ route('barang.index') }}">
@@ -29,7 +29,7 @@
     </form>
     <br>
 
-    <table border="1" cellpadding="4">
+    <table>
         <tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th>@if (auth()->user()->isAdmin())<th>Aksi</th>@endif</tr>
         @forelse ($items as $item)
             <tr>
@@ -70,5 +70,4 @@
             <a href="{{ $items->nextPageUrl() }}">Berikutnya &raquo;</a>
         @endif
     </p>
-</body>
-</html>
+@endsection

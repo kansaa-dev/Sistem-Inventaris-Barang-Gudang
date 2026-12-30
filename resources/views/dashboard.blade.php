@@ -1,33 +1,9 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Dashboard')
+
+@section('content')
     <h1>Dashboard</h1>
-
-    <p>
-        Login sebagai: {{ auth()->user()->name }}
-        ({{ auth()->user()->role }})
-    </p>
-
-    <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
-
-    <p>
-    <a href="{{ url('/barang') }}">Data Barang</a> |
-    @if (auth()->user()->isAdmin())
-            <a href="{{ route('kategori.index') }}">Kategori</a> |
-            <a href="{{ route('supplier.index') }}">Supplier</a> |
-        @endif
-        <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
-    <a href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
-</p>
-
-    <hr>
 
     <h2>Total Barang: {{ $totalBarang }}</h2>
 
@@ -35,7 +11,7 @@
     @if ($stokMenipis->isEmpty())
         <p>Tidak ada barang dengan stok menipis.</p>
     @else
-        <table border="1" cellpadding="4">
+        <table>
             <tr>
                 <th>Kode</th>
                 <th>Nama</th>
@@ -59,7 +35,7 @@
     @if ($transaksiTerbaru->isEmpty())
         <p>Belum ada transaksi.</p>
     @else
-        <table border="1" cellpadding="4">
+        <table>
             <tr>
                 <th>Tanggal</th>
                 <th>Tipe</th>
@@ -78,5 +54,4 @@
             @endforeach
         </table>
     @endif
-</body>
-</html>
+@endsection

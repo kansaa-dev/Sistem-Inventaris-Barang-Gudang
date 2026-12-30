@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Data Supplier</title></head>
-<body>
-    <p><a href="{{ route('dashboard') }}">Dashboard</a></p>
+@extends('layouts.app')
+
+@section('title', 'Data Supplier')
+
+@section('content')
     <h1>Data Supplier</h1>
 
     @if (session('success'))
@@ -12,9 +12,9 @@
         <p><strong>{{ $error }}</strong></p>
     @endforeach
 
-    <p><a href="{{ route('supplier.create') }}">+ Tambah supplier</a></p>
+    <p><a class="btn" href="{{ route('supplier.create') }}">+ Tambah supplier</a></p>
 
-    <table border="1" cellpadding="4">
+    <table>
         <tr><th>Nama</th><th>Telepon</th><th>Alamat</th><th>Jumlah Transaksi</th><th>Aksi</th></tr>
         @forelse ($rows as $row)
             <tr>
@@ -46,5 +46,4 @@
             <a href="{{ $rows->nextPageUrl() }}">Berikutnya &raquo;</a>
         @endif
     </p>
-</body>
-</html>
+@endsection

@@ -9,3 +9,35 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer base {
+    body { @apply bg-slate-100 text-slate-800 antialiased; }
+    h1 { @apply mb-4 text-2xl font-bold; }
+    h2 { @apply mt-6 mb-2 text-lg font-semibold; }
+    p, ul { @apply mb-3; }
+    a { @apply text-blue-700 hover:underline; }
+    table { @apply w-full border-collapse bg-white text-sm shadow-sm; }
+    th { @apply border border-slate-200 bg-slate-200 px-3 py-2 text-left; }
+    td { @apply border border-slate-200 px-3 py-2; }
+    input:not([type=checkbox]), select, textarea { @apply max-w-full rounded-md border border-slate-300 bg-white px-3 py-2; }
+    button { @apply cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700; }
+}
+
+@layer components {
+    .btn { @apply inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 hover:no-underline; }
+}
+
+@layer utilities {
+    main { @apply rounded-xl; }
+    table { @apply overflow-hidden rounded-lg; }
+    th, td { border-width: 0 0 1px; }
+    td button { @apply ml-2 bg-red-50 px-3 py-1 text-red-700 hover:bg-red-100; }
+    aside button { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
+    .menu-item { @apply mb-1 flex items-center gap-3 rounded-xl px-3 py-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900 hover:no-underline; }
+    .menu-active { @apply bg-slate-100 font-semibold text-slate-900; }
+    #sidebar.collapsed .label { @apply hidden; }
+    #sidebar.collapsed .menu { @apply w-auto; }
+    #sidebar.collapsed .menu-item { @apply justify-center; }
+    #sidebar.collapsed .sidebar-head { @apply flex-col; }
+    main > p:last-child { @apply mt-3 text-sm text-slate-500; }
+}

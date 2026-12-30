@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Data Kategori</title></head>
-<body>
-    <p><a href="{{ route('dashboard') }}">Dashboard</a></p>
+@extends('layouts.app')
+
+@section('title', 'Data Kategori')
+
+@section('content')
     <h1>Data Kategori</h1>
 
     @if (session('success'))
@@ -12,9 +12,9 @@
         <p><strong>{{ $error }}</strong></p>
     @endforeach
 
-    <p><a href="{{ route('kategori.create') }}">+ Tambah kategori</a></p>
+    <p><a class="btn" href="{{ route('kategori.create') }}">+ Tambah kategori</a></p>
 
-    <table border="1" cellpadding="4">
+    <table>
         <tr><th>Nama</th><th>Jumlah Barang</th><th>Aksi</th></tr>
         @forelse ($rows as $row)
             <tr>
@@ -44,5 +44,4 @@
             <a href="{{ $rows->nextPageUrl() }}">Berikutnya &raquo;</a>
         @endif
     </p>
-</body>
-</html>
+@endsection

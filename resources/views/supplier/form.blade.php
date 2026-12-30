@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>Supplier</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Supplier')
+
+@section('content')
     <h1>{{ $supplier->exists ? 'Edit' : 'Tambah' }} Supplier</h1>
 
     @foreach ($errors->all() as $error)
@@ -19,5 +20,4 @@
         <button type="submit">Simpan</button>
         <a href="{{ route('supplier.index') }}">Batal</a>
     </form>
-</body>
-</html>
+@endsection

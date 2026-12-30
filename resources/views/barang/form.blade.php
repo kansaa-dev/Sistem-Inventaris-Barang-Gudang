@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head><meta charset="UTF-8"><title>{{ $item->exists ? 'Edit' : 'Tambah' }} Barang</title></head>
-<body>
+@extends('layouts.app')
+
+@section('title', $item->exists ? 'Edit' : 'Tambah')
+
+@section('content')
     <p><a href="{{ route('barang.index') }}">&laquo; Kembali</a></p>
     <h1>{{ $item->exists ? 'Edit' : 'Tambah' }} Barang</h1>
 
@@ -38,5 +39,4 @@
 
         <button type="submit">Simpan</button>
     </form>
-</body>
-</html>
+@endsection
