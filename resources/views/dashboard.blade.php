@@ -18,9 +18,10 @@
     </form>
 
     <p>
-        <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
-        <a href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
-    </p>
+    <a href="{{ url('/barang') }}">Data Barang</a> |
+    <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
+    <a href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
+</p>
 
     <hr>
 

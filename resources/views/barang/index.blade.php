@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Data Barang</title></head>
+<body>
+    <p><a href="{{ route('dashboard') }}">Dashboard</a></p>
+    <h1>Data Barang</h1>
+
+    @if (session('success'))
+        <p><strong>{{ session('success') }}</strong></p>
+    @endif
+    @foreach ($errors->all() as $error)
+        <p><strong>{{ $error }}</strong></p>
+    @endforeach
+
+    <p><a href="{{ route('barang.create') }}">+ Tambah barang</a></p>
+
+    <table border="1" cellpadding="4">
+        <tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Aksi</th></tr>
+        @forelse ($items as $item)
+            <tr>
+                <td>
+                    @if ($item->foto)
+                        <img src="{{ asset('storage/' . $item->foto) }}" alt="{{ $item->nama }}" width="60">
+                    @else
+                        -
+                    @endif
+                </td>
+                <td>{{ $item->kode }}</td>
+                <td>{{ $item->nama }}</td>
+                <td>{{ $item->category->nama ?? '-' }}</td>
+                <td>{{ $item->stok }} {{ $item->satuan }}</td>
+                <td>
+                    <a href="{{ route('barang.edit', $item) }}">Edit</a>
+                    <form method="POST" action="{{ route('barang.destroy', $item) }}" style="display:inline"
+                          onsubmit="return confirm('Hapus barang ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+        @empty
+            <tr><td colspan="6">Belum ada barang.</td></tr>
+        @endforelse
+    </table>
+
+    <p>
+        @if ($items->previousPageUrl())
+            <a href="{{ $items->previousPageUrl() }}">&laquo; Sebelumnya</a>
+        @endif
+        Halaman {{ $items->currentPage() }} dari {{ $items->lastPage() }}
+        @if ($items->nextPageUrl())
+            <a href="{{ $items->nextPageUrl() }}">Berikutnya &raquo;</a>
+        @endif
+    </p>
+</body>
+</html>
