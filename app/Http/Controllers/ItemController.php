@@ -10,11 +10,25 @@ use Illuminate\Validation\Rule;
 
 class ItemController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $items = Item::with('category')->orderBy('nama')->paginate(10);
+        $items = Item::with('category')
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $query->where(function ($sub) use ($request) {
+                    $sub->where('nama', 'like', '%' . $request->q . '%')
+                        ->orWhere('kode', 'like', '%' . $request->q . '%');
+                });
+            })
+            ->when($request->filled('category_id'), function ($query) use ($request) {
+                $query->where('category_id', $request->category_id);
+            })
+            ->orderBy('nama')
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('barang.index', compact('items'));
+        $categories = Category::orderBy('nama')->get();
+
+        return view('barang.index', compact('items', 'categories'));
     }
 
     public function create()
