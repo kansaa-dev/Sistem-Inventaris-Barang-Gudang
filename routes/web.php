@@ -20,16 +20,22 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::resource('barang', ItemController::class)
-    ->parameters(['barang' => 'item'])
-    ->except('show');
+// semua user yang login boleh melihat daftar barang
+Route::get('/barang', [ItemController::class, 'index'])->name('barang.index');
 
-Route::resource('kategori', CategoryController::class)
-    ->parameters(['kategori' => 'category'])
-    ->except('show');
+// kelola master data hanya untuk admin
+Route::middleware('admin')->group(function () {
+    Route::resource('barang', ItemController::class)
+        ->parameters(['barang' => 'item'])
+        ->except(['index', 'show']);
 
-Route::resource('supplier', SupplierController::class)
-    ->except('show');
+    Route::resource('kategori', CategoryController::class)
+        ->parameters(['kategori' => 'category'])
+        ->except('show');
+
+    Route::resource('supplier', SupplierController::class)
+        ->except('show');
+});
 
 Route::resource('barang-masuk', BarangMasukController::class)
     ->parameters(['barang-masuk' => 'transaction'])

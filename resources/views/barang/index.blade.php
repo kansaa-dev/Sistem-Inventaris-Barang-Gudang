@@ -12,7 +12,9 @@
         <p><strong>{{ $error }}</strong></p>
     @endforeach
 
-    <p><a href="{{ route('barang.create') }}">+ Tambah barang</a></p>
+    @if (auth()->user()->isAdmin())
+        <p><a href="{{ route('barang.create') }}">+ Tambah barang</a></p>
+    @endif
 
     <form method="GET" action="{{ route('barang.index') }}">
         <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari kode / nama">
@@ -28,7 +30,7 @@
     <br>
 
     <table border="1" cellpadding="4">
-        <tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th><th>Aksi</th></tr>
+        <tr><th>Foto</th><th>Kode</th><th>Nama</th><th>Kategori</th><th>Stok</th>@if (auth()->user()->isAdmin())<th>Aksi</th>@endif</tr>
         @forelse ($items as $item)
             <tr>
                 <td>
@@ -42,6 +44,7 @@
                 <td>{{ $item->nama }}</td>
                 <td>{{ $item->category->nama ?? '-' }}</td>
                 <td>{{ $item->stok }} {{ $item->satuan }}</td>
+                @if (auth()->user()->isAdmin())
                 <td>
                     <a href="{{ route('barang.edit', $item) }}">Edit</a>
                     <form method="POST" action="{{ route('barang.destroy', $item) }}" style="display:inline"
@@ -51,6 +54,7 @@
                         <button type="submit">Hapus</button>
                     </form>
                 </td>
+                @endif
             </tr>
         @empty
             <tr><td colspan="6">Tidak ada barang.</td></tr>

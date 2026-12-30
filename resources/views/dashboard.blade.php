@@ -19,8 +19,10 @@
 
     <p>
     <a href="{{ url('/barang') }}">Data Barang</a> |
-    <a href="{{ route('kategori.index') }}">Kategori</a> |
-        <a href="{{ route('supplier.index') }}">Supplier</a> |
+    @if (auth()->user()->isAdmin())
+            <a href="{{ route('kategori.index') }}">Kategori</a> |
+            <a href="{{ route('supplier.index') }}">Supplier</a> |
+        @endif
         <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
     <a href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
 </p>
