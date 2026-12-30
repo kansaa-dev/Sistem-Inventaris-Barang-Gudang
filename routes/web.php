@@ -3,8 +3,10 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BarangKeluarController;
 use App\Http\Controllers\BarangMasukController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -20,6 +22,13 @@ Route::middleware('auth')->group(function () {
 
 Route::resource('barang', ItemController::class)
     ->parameters(['barang' => 'item'])
+    ->except('show');
+
+Route::resource('kategori', CategoryController::class)
+    ->parameters(['kategori' => 'category'])
+    ->except('show');
+
+Route::resource('supplier', SupplierController::class)
     ->except('show');
 
 Route::resource('barang-masuk', BarangMasukController::class)

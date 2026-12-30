@@ -19,7 +19,9 @@
 
     <p>
     <a href="{{ url('/barang') }}">Data Barang</a> |
-    <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
+    <a href="{{ route('kategori.index') }}">Kategori</a> |
+        <a href="{{ route('supplier.index') }}">Supplier</a> |
+        <a href="{{ route('barang-masuk.index') }}">Barang Masuk</a> |
     <a href="{{ route('barang-keluar.index') }}">Barang Keluar</a>
 </p>
 
